@@ -1,0 +1,236 @@
+import type { Theme } from '../sim/types';
+
+export interface Palette {
+  skyTop: string;
+  skyBottom: string;
+  fog: number;
+  fogNear: number;
+  fogFar: number;
+  grass: number;
+  grassDark: number;
+  road: string;
+  roadLine: string;
+  curb: number;
+  foliage: number[];
+  trunk: number;
+  rock: number;
+  bamboo: number;
+  lanternGlow: number;
+  hemiSky: number;
+  hemiGround: number;
+  hemiIntensity: number;
+  sun: number;
+  sunIntensity: number;
+  /** Drifting ambient particles: petals, leaves, motes or fireflies. */
+  drift: { color: number; size: number; count: number; glow: boolean };
+  mountains: number;
+  /** Share of scenery that is trees, bamboo and rocks. */
+  flora?: [number, number, number];
+  /** Rivers freeze over in winter. */
+  water?: number;
+  frozen?: boolean;
+}
+
+export const PALETTES: Record<Theme, Palette> = {
+  winter: {
+    skyTop: '#9cc7ea',
+    skyBottom: '#f1f6fb',
+    fog: 0xe6eef7,
+    fogNear: 34,
+    fogFar: 92,
+    grass: 0xeef3f9,
+    grassDark: 0xd3deec,
+    road: '#d9dbe2',
+    roadLine: '#b9bdc8',
+    curb: 0xa7adbb,
+    foliage: [0xf8fafc, 0xe2e8f0, 0xcbd5e1],
+    trunk: 0x4b3f3a,
+    rock: 0x9ca3af,
+    bamboo: 0x7c9a83,
+    lanternGlow: 0xffd59a,
+    hemiSky: 0xffffff,
+    hemiGround: 0xb8c4d6,
+    hemiIntensity: 1.55,
+    sun: 0xf8fbff,
+    sunIntensity: 1.7,
+    drift: { color: 0xffffff, size: 0.2, count: 220, glow: false },
+    mountains: 0xc4d3e6,
+    flora: [0.55, 0.05, 0.4],
+    water: 0xbfe3f5,
+    frozen: true,
+  },
+  bamboo: {
+    skyTop: '#6fb8a5',
+    skyBottom: '#e3f3dc',
+    fog: 0xcfe8cf,
+    fogNear: 30,
+    fogFar: 85,
+    grass: 0x5fa35b,
+    grassDark: 0x3f8445,
+    road: '#e3d6b2',
+    roadLine: '#c7b789',
+    curb: 0x9c9680,
+    foliage: [0x3f8f4b, 0x5aab5a, 0x2e7d42],
+    trunk: 0x5b4a32,
+    rock: 0x8a8f86,
+    bamboo: 0x7cb342,
+    lanternGlow: 0xfff0b0,
+    hemiSky: 0xf0fff0,
+    hemiGround: 0x3f6f3f,
+    hemiIntensity: 1.5,
+    sun: 0xfffbe6,
+    sunIntensity: 1.8,
+    drift: { color: 0xa3d977, size: 0.2, count: 110, glow: false },
+    mountains: 0x8fb5a0,
+    flora: [0.15, 0.72, 0.13],
+  },
+  spring: {
+    skyTop: '#7cc4ee',
+    skyBottom: '#ffe3ea',
+    fog: 0xf7dfe6,
+    fogNear: 38,
+    fogFar: 95,
+    grass: 0x8fcf7f,
+    grassDark: 0x6fb565,
+    road: '#e9dcc0',
+    roadLine: '#d6c49e',
+    curb: 0xb8ab94,
+    foliage: [0xf7a8c8, 0xfbc4da, 0xf48fb1],
+    trunk: 0x6b4a3a,
+    rock: 0x9e9a92,
+    bamboo: 0x7cb76a,
+    lanternGlow: 0xffd28a,
+    hemiSky: 0xfff3f7,
+    hemiGround: 0x7aa36a,
+    hemiIntensity: 1.6,
+    sun: 0xfff1dc,
+    sunIntensity: 1.9,
+    drift: { color: 0xffc0d8, size: 0.22, count: 140, glow: false },
+    mountains: 0xb9c7de,
+  },
+  summer: {
+    skyTop: '#3fa9f5',
+    skyBottom: '#d4f1ff',
+    fog: 0xcdeeff,
+    fogNear: 40,
+    fogFar: 100,
+    grass: 0x6cc463,
+    grassDark: 0x4fa64b,
+    road: '#eadcb4',
+    roadLine: '#d4c08f',
+    curb: 0xb3a990,
+    foliage: [0x4caf50, 0x66bb6a, 0x2e9e5b],
+    trunk: 0x6d4c33,
+    rock: 0x9a978e,
+    bamboo: 0x5fae52,
+    lanternGlow: 0xffe0a0,
+    hemiSky: 0xf2fbff,
+    hemiGround: 0x5f9e55,
+    hemiIntensity: 1.6,
+    sun: 0xfffaea,
+    sunIntensity: 2.1,
+    drift: { color: 0xffffff, size: 0.12, count: 70, glow: false },
+    mountains: 0x9fc3dd,
+  },
+  autumn: {
+    skyTop: '#f2a65a',
+    skyBottom: '#ffe7c7',
+    fog: 0xfbdcb8,
+    fogNear: 36,
+    fogFar: 92,
+    grass: 0xc7a35a,
+    grassDark: 0xa98745,
+    road: '#e7d3ad',
+    roadLine: '#cfb78a',
+    curb: 0xab9b80,
+    foliage: [0xe4572e, 0xf3a712, 0xd1495b],
+    trunk: 0x5b3a29,
+    rock: 0x958b7f,
+    bamboo: 0x9aa64a,
+    lanternGlow: 0xffc070,
+    hemiSky: 0xfff0dc,
+    hemiGround: 0xa0783e,
+    hemiIntensity: 1.5,
+    sun: 0xffe0b0,
+    sunIntensity: 1.9,
+    drift: { color: 0xf08a24, size: 0.22, count: 120, glow: false },
+    mountains: 0xc99a7a,
+  },
+  dusk: {
+    skyTop: '#5b4b8a',
+    skyBottom: '#ff9d76',
+    fog: 0xe59a86,
+    fogNear: 32,
+    fogFar: 88,
+    grass: 0x7d8f66,
+    grassDark: 0x627351,
+    road: '#dcc3a2',
+    roadLine: '#c2a682',
+    curb: 0x9c8d7e,
+    foliage: [0xc06c84, 0xf67280, 0x9b5a8a],
+    trunk: 0x4a3330,
+    rock: 0x857c80,
+    bamboo: 0x6e8a5a,
+    lanternGlow: 0xffb36b,
+    hemiSky: 0xffd8c8,
+    hemiGround: 0x5c5a6e,
+    hemiIntensity: 1.35,
+    sun: 0xffb889,
+    sunIntensity: 1.8,
+    drift: { color: 0xffd6a0, size: 0.14, count: 90, glow: true },
+    mountains: 0x8e6f9e,
+  },
+  night: {
+    skyTop: '#0b1533',
+    skyBottom: '#2c4377',
+    fog: 0x22355f,
+    fogNear: 30,
+    fogFar: 82,
+    grass: 0x2f5650,
+    grassDark: 0x244540,
+    road: '#9c9cb4',
+    roadLine: '#82829c',
+    curb: 0x6c6c84,
+    foliage: [0x35607d, 0x4b6b8a, 0x6c5b7b],
+    trunk: 0x2f2a33,
+    rock: 0x5f6175,
+    bamboo: 0x3f6b5a,
+    lanternGlow: 0xffb050,
+    hemiSky: 0x9fb3e8,
+    hemiGround: 0x2a3550,
+    hemiIntensity: 1.25,
+    sun: 0xbfd0ff,
+    sunIntensity: 1.2,
+    drift: { color: 0xfff39a, size: 0.16, count: 110, glow: true },
+    mountains: 0x1d2b4f,
+  },
+};
+
+/** Colours that don't change with the theme. */
+export const COLORS = {
+  ninjaBody: 0x1f2b47,
+  ninjaDark: 0x121a2e,
+  skin: 0xf2c49b,
+  oni: 0xe5383b,
+  oniDark: 0xb5171c,
+  brute: 0x9d0208,
+  bruteHead: 0xc1121f,
+  horn: 0xf5e6c8,
+  loincloth: 0xf4c430,
+  iron: 0x4b5058,
+  toriiRed: 0xd8401f,
+  toriiBlack: 0x23201f,
+  sealMul: 0x38bdf8,
+  sealAdd: 0x34d399,
+  sealCurse: 0xa855f7,
+  stone: 0xa3a19b,
+  stoneDark: 0x7c7a75,
+  wood: 0x7a2318,
+  woodLight: 0x8b5a2b,
+  roofTile: 0x2f2b36,
+  gold: 0xf2c14e,
+  grandmasterBody: 0x3b1f5c,
+  grandmasterBand: 0xfbbf24,
+  scarf: 0xdc2626,
+  blade: 0xd6dde6,
+};

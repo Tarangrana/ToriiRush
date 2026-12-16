@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Torii Rush</string>
+    <string name="title_activity_main">Torii Rush</string>
+    <string name="package_name">com.toriirush.game</string>
+    <string name="custom_url_scheme">com.toriirush.game</string>
+</resources>

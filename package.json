@@ -1,0 +1,43 @@
+{
+  "name": "torii-rush",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Torii Rush: an original ninja crowd-launcher game built with Three.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "playtest": "vite-node scripts/playtest.ts",
+    "bench": "vite-node scripts/bench.ts",
+    "economy": "vite-node scripts/economy.ts",
+    "e2e": "node scripts/e2e.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "icons": "node scripts/make-icons.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

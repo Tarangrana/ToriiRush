@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+android/app/build/
+android/.gradle/
+android/build/
+test-results/
+screenshots/
+dist-artifact/
+*.zip

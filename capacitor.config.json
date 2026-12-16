@@ -1,0 +1,8 @@
+{
+  "appId": "com.toriirush.game",
+  "appName": "Torii Rush",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#1d2033"
+  }
+}
