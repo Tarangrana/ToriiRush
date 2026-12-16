@@ -13,13 +13,27 @@ android {
     defaultConfig {
         applicationId "com.toriirush.game"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 2
-        versionName "1.1"
+        // GitHub's Android workflow passes -PversionCode (its run number + 100) and -PversionName
+        // (from package.json), so every APK it builds counts as newer than the last.
+        versionCode Integer.parseInt((project.findProperty('versionCode') ?: '3').toString())
+        versionName((project.findProperty('versionName') ?: '1.1.1').toString())
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        // One fixed debug key, kept in the repository on purpose: every build, yours or GitHub's,
+        // is signed the same way, so a new APK installs over the old one and keeps your progress.
+        // Its password is Android's well-known debug password: it is not a secret. Never use it
+        // for a Play Store release (make a private release key for that).
+        debug {
+            storeFile file('torii-debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
         }
     }
     buildTypes {

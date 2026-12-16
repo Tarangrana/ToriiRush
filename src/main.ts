@@ -3,6 +3,7 @@ import '@fontsource/m-plus-rounded-1c/latin-500.css';
 import '@fontsource/m-plus-rounded-1c/latin-700.css';
 import './ui/style.css';
 import { Game } from './game/game';
+import { setupPwa } from './pwa/pwa';
 
 async function boot(): Promise<void> {
   const root = document.getElementById('app')!;
@@ -33,17 +34,8 @@ async function boot(): Promise<void> {
   loading?.classList.add('gone');
   setTimeout(() => loading?.remove(), 500);
 
-  registerServiceWorker();
-}
-
-/** Offline support when installed as an app. Skipped in frames and on plain http. */
-function registerServiceWorker(): void {
-  const inFrame = window.top !== window.self;
-  const hosted = import.meta.env.MODE === 'artifact';
-  if (inFrame || hosted || !('serviceWorker' in navigator) || !window.isSecureContext || import.meta.env.DEV) return;
-  navigator.serviceWorker.register('./sw.js').catch(() => {
-    // offline support is optional
-  });
+  // Offline play and updates when installed as an app (skipped in frames, dev and the APK).
+  setupPwa();
 }
 
 void boot();

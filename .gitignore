@@ -8,6 +8,7 @@ android/app/build/
 android/.gradle/
 android/build/
 test-results/
-screenshots/
+/screenshots/
 dist-artifact/
 *.zip
+*.bundle

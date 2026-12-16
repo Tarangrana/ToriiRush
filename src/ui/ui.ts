@@ -3,6 +3,7 @@ import type { ItemKind } from '../game/catalog';
 import { LANTERN_SLOTS, UPGRADES, upgradeCost, type UpgradeId } from '../game/economy';
 import { ArmoryView } from './armoryView';
 import type { QualitySetting, SaveData } from '../game/save';
+import { APP_VERSION } from '../pwa/pwa';
 
 const esc = (s: string | number) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -577,7 +578,7 @@ export class UI {
       <button class="toggle" data-a="haptics" aria-pressed="${s.haptics}">Vibration<span class="sw"></span></button>
       <div class="toggle" style="flex-wrap:wrap">Graphics<div class="seg" style="flex:1 1 180px">${q('auto', 'Auto')}${q('high', 'High')}${q('low', 'Low')}</div></div>
       <button class="danger" data-a="reset">Reset all progress</button>
-      <p class="small-print">Torii Rush · an original game built with Three.js. Art and sound are generated in code.</p>
+      <p class="small-print">Torii Rush v${esc(APP_VERSION)} · an original game built with Three.js. Art and sound are generated in code.</p>
     </div>`;
     this.wire(this.$.settings, {
       close: () => this.closeSheet(),

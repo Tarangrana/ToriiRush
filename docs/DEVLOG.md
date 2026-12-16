@@ -157,3 +157,26 @@ and equipped items must be owned.
 **Q. Release.** 177 unit tests, 26-step browser flow (Armory: thumbnails, buy, poor, locked goal,
 drag, close). Final playtest: levels 1–50 and duels 1–16 won by the skilled bot with typical
 upgrades, 3 seeds each. Docs updated, artifact republished, source zip rebuilt.
+
+## v1.1.1: on your phone
+
+The code is on GitHub now. This release is about playing it on a phone and keeping it up to date.
+
+- **Updates for the installed web app.** The old service worker served everything from cache
+  and refreshed it in the background, so a new version only appeared on the second launch and
+  old files piled up. Now `dist/sw.js` is written at build time from `src/pwa/sw-template.js`:
+  it precaches every file of the build under a cache named after a hash of their contents, drops
+  older caches, and waits. `src/pwa/pwa.ts` checks for a new version when the app comes back to
+  the foreground (and every 30 minutes), and offers "A new version is ready · Restart" on the
+  main menu, never mid-level. A docs-only push gives a byte-identical `sw.js`, so nobody is
+  asked to update for nothing. Tested in Chromium: install, offline launch, new build, prompt,
+  Restart, old cache gone. The version is shown in Settings.
+- **The Android app skips the service worker** (and removes one left behind): its files are in
+  the APK, and a cache would serve stale files after an APK update.
+- **APK releases.** The Android workflow now signs every build with one fixed debug key
+  (`android/app/torii-debug.keystore`, deliberately public) and a version code of run number +
+  100, so each APK installs over the last and keeps the save, and publishes it as a GitHub
+  Release with a stable `releases/latest/download/torii-rush.apk` link. Not tested here: this
+  environment has no Android SDK.
+- **Docs.** Short README with screenshots (`npm run readme-shots` retakes them), a phone guide
+  in `docs/INSTALL.md`, and the developer details moved to `docs/DEVELOPMENT.md`.

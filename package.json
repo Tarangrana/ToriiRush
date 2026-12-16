@@ -1,7 +1,7 @@
 {
   "name": "torii-rush",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Torii Rush: an original ninja crowd-launcher game built with Three.js",
   "type": "module",
   "scripts": {
@@ -18,7 +18,8 @@
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
     "icons": "node scripts/make-icons.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "readme-shots": "node scripts/readme-shots.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

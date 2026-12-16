@@ -177,10 +177,11 @@ insets, portrait layout, pause when the tab is hidden, installable PWA with offl
 | 9. UI and progression | Done: menu with live demo, HUD, results with lucky lantern, Dojo, Armory (was Style), Settings, save |
 | 10. Mobile polish | Done: quality tiers with auto-downgrade, pooled particles, safe areas, pause on hide, PWA |
 | 11. Testing | Done: 76 unit, level, rival and playtest tests; browser e2e flow including a duel; screenshots at 3 screen sizes |
-| 12. Packaging | Ready: Capacitor Android project, GitHub Actions for CI, Pages and APK. Not yet pushed. |
+| 12. Packaging | Done: Capacitor Android project, GitHub Actions for CI, Pages and APK releases. On GitHub. |
 | 13. Enemy variety and rivals | Done: kitsune runners, shield oni, tengu archers, tanuki bombers; rival clans with an AI launcher and two-way gates; Rival Duel ladder; rebalanced with the bot |
 | 14. Version 1.0 | Done, phases A–J of [ROADMAP-1.0.md](ROADMAP-1.0.md): elemental seals, shrines, bosses that fight back, ink brush, Pilgrimage run mode with blessings, ghosts and the daily challenge, woodblock art pass, Journey map, full retune. 128 tests, 22-step browser flow. Log in [DEVLOG.md](DEVLOG.md). |
 | 15. Version 1.1 "Armory" | Done, phases K–Q of [ROADMAP-1.1.md](ROADMAP-1.1.md): measured income model and pricing, harder levels (enemy pressure, dearer upgrades, tighter par, anti-stall), 12 heroes, 12 launchers with their own sounds, 8 sashes, 3D Armory showroom with rendered thumbnails, milestones, results nudges. 177 tests, 26-step browser flow. |
+| 16. On the phone (1.1.1) | Done: installed web app updates itself (Restart prompt), APK releases that install over each other, install guide in [INSTALL.md](INSTALL.md) |
 
 ### Ideas for later
 
